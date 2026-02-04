@@ -1,0 +1,330 @@
+---
+title: "revision"
+format: html
+editor: visual
+---
+
+**connection avec SQL Server**
+
+```{r}
+pacman::p_load(DBI,odbc)
+library(DBI,odbc)
+con <- dbConnect(odbc(),
+                 Driver= 'ODBC Driver 17 for SQL Server',
+                 Server= 'localhost',
+                 Database ='CREDIT_ACCESS',
+                 Trusted_Connection = 'Yes')
+cli <- dbGetQuery(con, 'SELECT *FROM Clients' )
+```
+
+```{r}
+ 
+con2 <- dbConnect(odbc(),
+                  Driver='ODBC Driver 17 for SQL Server',
+                  Server = 'localhost',
+                  Database='CREDIT_ACCESS',
+                  Trusted_Connection = 'Yes')
+pre <- dbGetQuery(con2,'SELECT *FROM Prets')
+
+ 
+```
+
+```{r}
+con3 <- dbConnect(odbc(),
+                  Driver ='ODBC DRIVER 17 for SQL Server',
+                  Server ='localhost',
+                  Database = 'CREDIT_ACCESS',
+                  Trusted_Connection = 'Yes')
+ag <- dbGetQuery(con3, "SELECT * from Agents")
+```
+
+```{r}
+con4 <- dbConnect(odbc(),
+                  Driver ='ODBC DRIVER 17 for SQL Server',
+                  Server ='localhost',
+                  Database = 'CREDIT_ACCESS',
+                  Trusted_Connection = 'Yes')
+re <- dbGetQuery(con3, "SELECT * from Remb")
+```
+
+```{r}
+library(dplyr)
+remb <- re%>%full_join(pre, by = 'id_pret')%>%
+  full_join(cli,by='id_client')%>%
+  select(nom,Groupe,Rembouse,Montant_pret)
+ 
+
+
+agent_pret <- pre%>%left_join(cli, by = 'id_client')%>%
+  left_join(ag,by='id_agent')%>%
+  select(nom.y,Montant_pret )%>%
+  filter(!is.na(Montant_pret))
+   
+  
+
+
+```
+
+**Client avec pret impayé**
+
+```{r}
+library(dplyr) 
+
+Client <- cli %>%
+  left_join(pre, by='id_client')%>%
+  left_join(ag,by='id_agent')%>%
+  left_join(re, by='id_pret')%>%
+  select(nom.x,nom.y,Groupe,Montant_pret)%>%
+  filter(!is.na(Groupe))
+ 
+head(Client,20)
+
+Repart <- cli %>%
+  left_join(pre, by='id_client')%>%
+  left_join(re, by='id_pret')%>%
+  select(Groupe,Montant_pret)%>%
+  filter(!is.na(Montant_pret))
+ 
+
+agent <- cli %>%
+  left_join(pre, by='id_client')%>%
+  left_join(ag,by='id_agent')%>%
+  left_join(re, by='id_pret')%>%
+  select(nom.y,Montant_pret)
+agent   
+  
+ 
+```
+
+**Statistique descriptive** ![Stata](img/Stat.jpg)
+
+```{r}
+summary(pre$Montant_pret)
+sd(pre$Montant_pret,na.rm =TRUE)
+var(pre$Montant_pret,na.rm=TRUE)
+```
+
+#frequence de pret par client
+
+```{r}
+table(Client$nom.x)
+```
+
+**Nombre de prêt par groupe**
+
+```{r}
+Repart%>%
+  group_by(Groupe)%>%
+  summarize(
+    total_pret = sum(Montant_pret,na.rm=TRUE),
+    Nb_pret_par_groupe = n()
+  )
+
+```
+
+**ETUDE DE LA RELATION ENTRE L'AGENT ET LE GROUPE GRACE AU test du chi-carré**
+
+```{r}
+table_ag_group <- table(Client$nom.y, Client$Groupe)
+chisq.test(table_ag_group)
+```
+
+**test**
+
+```{r}
+res_chi <- chisq.test(table_ag_group)
+res_chi$stdres
+```
+
+**mosaicplot**
+
+```{r}
+pacman::p_load(vcd)
+library(vcd)
+mosaicplot(table_ag_group, main= "Activité Groupe-Agent")
+```
+
+**INTERPRETATION DU MOSAIC** \n
+
+#Banba et Ouattara travail avec un seul type de group--\> risque de dépendance à un seul type de client# #Debian et Diallo donne peut de credit mais sont diversifié# #Du Caurnu, Camus et Traore travail massivement avec une categorie# #Traoré et Traore et Kouassi Bonne activité et diversification# \n\*
+
+**LE V DE CRAMER POUR TESTER LA FORCE DE LA RELATION**
+
+```{r}
+pacman::p_load(lsr)
+library(lsr)
+cramersV(table_ag_group)
+```
+
+**INTERPRETATION DU TEST**\n 
+
+*Le test du chi-carré indique une relation peu significative entre agent et le groupe dans l'accord de prêt.Toutefois l'analyse des résidus montre que certains agents accordent significativement plus ou moin de prêt à certain groupes. Le mosaic plot confirme visuellemnt ces desequilibres. Le V de Cramer indique que la force de relation est forte (0.6) certains agents ont clairement des groupes qui leur sont associé que d'autre*
+
+***INTERPRETATION FINAL***
+
+*1.Relation agent-groupe*
+
+#le test classique n'est pas significatif à 5%#
+
+*2.Lecture pratique*
+
+#Certains agent comme Du Caurnu et Traore ont des groupe trés concentrés# #D'autre ont un portefeuil plus diversifié#
+
+*3.Recommandation pour la microfinace*
+
+#Surveillez les agents avec forte spécialisation# #Diversifié les groupes pour réduire le rique de concentration#
+
+***TEST ANOVA (comparaison des montant par agent)***
+
+```{r}
+anova_result <- aov(Montant_pret~nom.y, data=agent)
+summary(anova_result)
+agent
+```
+
+**INTERPRETATION DE l'ANOVA** #le montant de pret differe significativement selon agent au seul de 5% (p\< 0.05 \* = statistiquement significatif ) \#
+
+**DETERMINATION DES DIFFERENCE**
+
+```{r}
+pacman::p_load(stats)
+library(stats)
+TukeyHSD(aov(Montant_pret~nom.y, data=agent), conf.level = 0.95)
+```
+
+*Bien que l’intervalle de confiance inclue une valeur proche de zéro, la p-value ajustée du test de Tukey indique une différence statistiquement significative, probablement due à un effet d’arrondi.*
+
+***CLIENTS QUI ONT REMBOURSER***
+
+```{r}
+remb
+remb%>%group_by(nom)%>%
+  summarise(total_remb= sum(Rembouse))
+```
+
+***NOMBRE DES PRET PAR ARGENT***
+
+```{r}
+agent_pret%>%group_by(nom.y)%>%
+  summarise(total_pret = n()) %>%
+  ungroup()
+```
+
+\***PROFIT NET en lien pret et remboursemrnt**
+
+```{r}
+pre_remb <-  pre %>% left_join(re, by='id_pret')%>%left_join(cli, by ='id_client')%>%
+  select(Montant_pret,id_pret, Rembouse,nom)
+
+pre_remb %>%group_by(nom)%>%
+  summarise(
+     Montant_du_pret= sum(Montant_pret),
+  total_rembousé= sum(Rembouse, na.rm =TRUE)
+             )%>%
+            mutate(profit_net =total_rembousé -Montant_du_pret )
+```
+
+```{r}
+pacman::p_load(ggplot2)
+pacman::p_load(tidyverse)
+library(ggplot2)
+
+#tableau de frequence
+tab <- xtabs(~nom.y + Groupe, data = Client)
+rest <- chisq.test(tab)$stdres
+rest_df <- as.data.frame(rest)
+colnames(rest_df)<- c("agent","groupe","residu")
+
+
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(rest_df, aes(x=agent,y=groupe, fill=residu))+
+  geom_tile(color="white")+
+  scale_fill_gradient2(
+    low="blue",
+    mid="white",
+    high = "red",
+    midpoint=0
+  )+labs(
+    title = "Heatmap des residu du chi-carré",
+    subtitle = "rouge = sur-représenté | bleu = sous-représenté",
+    fill = "residu"
+
+  )+
+  theme_minimal()+
+  theme(axis.text.x = element_text(angle=45,hjust=1))
+```
+
+*La heatmap des résidus du test du chi-carré met en évidence des associations marquées entre certains agents et groupes. Plusieurs groupes sont fortement sur-représentés chez des agents spécifiques, ce qui suggère une spécialisation ou une affectation non aléatoire des clients.*
+
+```{r}
+Client
+agent_cl <- Client%>%select(nom.x,nom.y)
+
+agent_cl%>%
+  count(nom.y)%>%
+ggplot(aes(x=nom.y, y=n))+
+  geom_col(fill="steelblue")+
+  labs(title="Repartition", x="Agent", y="Nombre de Client")+
+  theme_minimal()
+   
+```
+
+*Traore , Du Caurnu et Camus ont une forte demande de client suivit de loin par Bamba , Konan , Kouassi et Troré et puis une faible demande des autre agent*
+
+```{r}
+Client %>%
+  count(nom.y, Groupe)%>%
+  ggplot(aes(x=nom.y, y=n, fill= Groupe))+
+  geom_col()+
+  labs(title="Repartition des groupes par argent", 
+       x= 'Agent',
+       y="Nombre de client")+
+  theme_minimal()+
+  theme(axis.text.x=)
+```
+
+*On remarque une forte dependance au groupe Association Iveco puis une diversification des autre agents cela s'explique par le fait que dans l'Association iveco il ya une majorité de remboursement des pret*
+
+```{r}
+remb%>%filter(grepl("Association iveco",Groupe))
+```
+
+```{r}
+ggplot(Client, aes(x=nom.y, y = Montant_pret))+
+  geom_boxplot(fill="green")+
+  labs(title= "Distribution",
+       x="Agent", y="Montant")+
+  theme_minimal()
+```
+
+**DIVISION DES CATEGORIE** #-Poinds lourds (Traoré,Ouattara, Camus, Diallo) donne des pret au dessus de 50000 #-Petit standar (Kouassi, Bamba, Traoré) donne des pret 15000\~50000 #-micro credit (Du Caurnu)
+
+**EVOLUTION DU CREDIT DANS LE TEMPS**
+
+```{r}
+
+Courb <- cli %>%
+  left_join(pre, by='id_client')%>%
+  left_join(ag,by='id_agent')%>%
+  left_join(re, by='id_pret')
+```
+
+```{r}
+Courb%>%
+  group_by(Date_pret)%>%
+  summarise(total = sum(Montant_pret))%>%
+  ggplot(aes(x=Date_pret, y = total))+
+  geom_line(colour = "darkgreen")+
+  labs(
+    title = "Evolution des montant total de credit",
+    x = "Date",
+    y="Montant total"
+  )+
+  theme_minimal()
+```
+
+#Au cour du temp le montant du credit augmente significativement sur deux jour

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>revision</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="revision_files/libs/clipboard/clipboard.min.js"></script>
+<script src="revision_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="revision_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="revision_files/libs/quarto-html/popper.min.js"></script>
+<script src="revision_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="revision_files/libs/quarto-html/anchor.min.js"></script>
+<link href="revision_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="revision_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="revision_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="revision_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="revision_files/libs/bootstrap/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">revision</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>connection avec SQL Server</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(DBI,odbc)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI,odbc)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>con <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(<span class="fu">odbc</span>(),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Driver=</span> <span class="st">'ODBC Driver 17 for SQL Server'</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Server=</span> <span class="st">'localhost'</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Database =</span><span class="st">'CREDIT_ACCESS'</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Trusted_Connection =</span> <span class="st">'Yes'</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cli <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con, <span class="st">'SELECT *FROM Clients'</span> )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>con2 <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(<span class="fu">odbc</span>(),</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Driver=</span><span class="st">'ODBC Driver 17 for SQL Server'</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Server =</span> <span class="st">'localhost'</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Database=</span><span class="st">'CREDIT_ACCESS'</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Trusted_Connection =</span> <span class="st">'Yes'</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pre <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con2,<span class="st">'SELECT *FROM Prets'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>con3 <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(<span class="fu">odbc</span>(),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Driver =</span><span class="st">'ODBC DRIVER 17 for SQL Server'</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Server =</span><span class="st">'localhost'</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Database =</span> <span class="st">'CREDIT_ACCESS'</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Trusted_Connection =</span> <span class="st">'Yes'</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>ag <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con3, <span class="st">"SELECT * from Agents"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>con4 <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(<span class="fu">odbc</span>(),</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Driver =</span><span class="st">'ODBC DRIVER 17 for SQL Server'</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Server =</span><span class="st">'localhost'</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Database =</span> <span class="st">'CREDIT_ACCESS'</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Trusted_Connection =</span> <span class="st">'Yes'</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>re <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con3, <span class="st">"SELECT * from Remb"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attachement du package : 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Les objets suivants sont masqués depuis 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Les objets suivants sont masqués depuis 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>remb <span class="ot">&lt;-</span> re<span class="sc">%&gt;%</span><span class="fu">full_join</span>(pre, <span class="at">by =</span> <span class="st">'id_pret'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(cli,<span class="at">by=</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(nom,Groupe,Rembouse,Montant_pret)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>agent_pret <span class="ot">&lt;-</span> pre<span class="sc">%&gt;%</span><span class="fu">left_join</span>(cli, <span class="at">by =</span> <span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ag,<span class="at">by=</span><span class="st">'id_agent'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(nom.y,Montant_pret )<span class="sc">%&gt;%</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Montant_pret))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Client avec pret impayé</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr) </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Client <span class="ot">&lt;-</span> cli <span class="sc">%&gt;%</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pre, <span class="at">by=</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ag,<span class="at">by=</span><span class="st">'id_agent'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(re, <span class="at">by=</span><span class="st">'id_pret'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(nom.x,nom.y,Groupe,Montant_pret)<span class="sc">%&gt;%</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Groupe))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(Client,<span class="dv">20</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      nom.x     nom.y             Groupe Montant_pret
+1     Koffi     Konan  Association iveco        67800
+2     Koffi     Konan  Association iveco        67800
+3    Arnold Du Caurnu               AIBS         5000
+4    Arnold Du Caurnu               AIBS         5000
+5    Arnold Du Caurnu               AIBS         5000
+6    Arnold   Kouassi               AIBS        45000
+7    Arnold   Kouassi               AIBS        45000
+8    Arnold    Diallo               AIBS        48000
+9      ikeh     Camus YUNDAY CORPORATION        50000
+10     ikeh    Debian YUNDAY CORPORATION        55000
+11   Traore     Camus  Association iveco        72000
+12   Traore     Camus  Association iveco        72000
+13  Kouassi    Traoré               APKA        38900
+14    Konan     Bamba  Association iveco        32000
+15    Konan     Bamba  Association iveco        32000
+16    Konan     Camus  Association iveco       135000
+17   Diallo  Ouattara  Association iveco        93000
+18      Yao Du Caurnu  Association iveco        28500
+19    Bamba     Bamba  Association iveco        82000
+20 Ouattara    Traore  Association iveco        41200</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Repart <span class="ot">&lt;-</span> cli <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pre, <span class="at">by=</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(re, <span class="at">by=</span><span class="st">'id_pret'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Groupe,Montant_pret)<span class="sc">%&gt;%</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Montant_pret))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>agent <span class="ot">&lt;-</span> cli <span class="sc">%&gt;%</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pre, <span class="at">by=</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ag,<span class="at">by=</span><span class="st">'id_agent'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(re, <span class="at">by=</span><span class="st">'id_pret'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(nom.y,Montant_pret)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>agent   </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       nom.y Montant_pret
+1      Konan     67800.00
+2      Konan     67800.00
+3  Du Caurnu     12000.00
+4  Du Caurnu      5000.00
+5  Du Caurnu     64500.00
+6  Du Caurnu      5000.00
+7  Du Caurnu      5000.00
+8  Du Caurnu      5000.00
+9    Kouassi     45000.00
+10   Kouassi     45000.00
+11    Diallo     48000.00
+12     Camus     50000.00
+13    Debian     55000.00
+14     Camus     72000.00
+15     Camus     72000.00
+16    Traoré     38900.00
+17     Bamba     32000.00
+18     Bamba     32000.00
+19     Camus    135000.00
+20  Ouattara     93000.00
+21 Du Caurnu     28500.00
+22     Bamba     82000.00
+23    Traore     41200.00
+24    Traore     41200.00
+25    Debian     89500.00
+26    Traore     52000.00
+27   Kouassi    118000.00
+28    Diallo    105000.00
+29    Traoré    125000.00
+30    Traoré    125000.00
+31  Ouattara     76500.00
+32    Traore     12000.67
+33    Traore     12000.67
+34     Konan     97000.00</code></pre>
+</div>
+</div>
+<p><strong>Statistique descriptive</strong> <img src="img/Stat.jpg" class="img-fluid" alt="Stata"></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pre<span class="sc">$</span>Montant_pret)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   5000   38900   55000   61996   89500  135000 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(pre<span class="sc">$</span>Montant_pret,<span class="at">na.rm =</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 37215.49</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(pre<span class="sc">$</span>Montant_pret,<span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1384992609</code></pre>
+</div>
+</div>
+<p>#frequence de pret par client</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(Client<span class="sc">$</span>nom.x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+   Arnold      Assi     Bamba Coulibaly    Diallo      ikeh     Koffi     Konan 
+        6         3         1         1         1         2         3         3 
+  Kouassi  Nguessan  Ouattara      Soro    Traore       Yao 
+        1         2         2         3         2         1 </code></pre>
+</div>
+</div>
+<p><strong>Nombre de prêt par groupe</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>Repart<span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Groupe)<span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_pret =</span> <span class="fu">sum</span>(Montant_pret,<span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Nb_pret_par_groupe =</span> <span class="fu">n</span>()</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 × 3
+  Groupe             total_pret Nb_pret_par_groupe
+  &lt;chr&gt;                   &lt;dbl&gt;              &lt;int&gt;
+1 AIBS                  153000                   6
+2 APKA                   38900                   1
+3 AWS                   121001.                  3
+4 Assink                105000                   1
+5 Association iveco    1350500                  18
+6 YUNDAY CORPORATION    105000                   2
+7 &lt;NA&gt;                   81500                   3</code></pre>
+</div>
+</div>
+<p><strong>ETUDE DE LA RELATION ENTRE L’AGENT ET LE GROUPE GRACE AU test du chi-carré</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>table_ag_group <span class="ot">&lt;-</span> <span class="fu">table</span>(Client<span class="sc">$</span>nom.y, Client<span class="sc">$</span>Groupe)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(table_ag_group)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test(table_ag_group): L’approximation du Chi-2 est peut-être
+incorrecte</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's Chi-squared test
+
+data:  table_ag_group
+X-squared = 61.311, df = 45, p-value = 0.05313</code></pre>
+</div>
+</div>
+<p><strong>test</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>res_chi <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(table_ag_group)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test(table_ag_group): L’approximation du Chi-2 est peut-être
+incorrecte</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>res_chi<span class="sc">$</span>stdres</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           
+                   AIBS        APKA      Assink Association iveco         AWS
+  Bamba     -0.89282857 -0.33273756 -0.33273756        1.54880907 -0.59654618
+  Camus     -1.04986772 -0.39126260 -0.39126260        0.73549603 -0.70147237
+  Debian    -0.71631240 -0.26695387 -0.26695387       -0.23896204 -0.47860635
+  Diallo     1.13416129 -0.26695387  3.87083109       -1.72052672 -0.47860635
+  Du Caurnu  3.01836969 -0.39126260 -0.39126260       -1.43596845 -0.70147237
+  Konan     -0.89282857 -0.33273756 -0.33273756        0.31770442  1.45822400
+  Kouassi    2.18246984 -0.33273756 -0.33273756       -0.91340022 -0.59654618
+  Ouattara  -0.71631240 -0.26695387 -0.26695387        1.24260263 -0.47860635
+  Traore    -1.19614766 -0.44577791 -0.44577791        0.09576846  2.50419063
+  Traoré    -0.89282857  3.10555059 -0.33273756        0.31770442 -0.59654618
+           
+            YUNDAY CORPORATION
+  Bamba            -0.47860635
+  Camus             1.61801599
+  Debian            2.59189031
+  Diallo           -0.38398375
+  Du Caurnu        -0.56278817
+  Konan            -0.47860635
+  Kouassi          -0.47860635
+  Ouattara         -0.38398375
+  Traore           -0.64120245
+  Traoré           -0.47860635</code></pre>
+</div>
+</div>
+<p><strong>mosaicplot</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(vcd)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vcd)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mosaicplot</span>(table_ag_group, <span class="at">main=</span> <span class="st">"Activité Groupe-Agent"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>INTERPRETATION DU MOSAIC</strong> </p>
+<p>#Banba et Ouattara travail avec un seul type de group–&gt; risque de dépendance à un seul type de client# #Debian et Diallo donne peut de credit mais sont diversifié# #Du Caurnu, Camus et Traore travail massivement avec une categorie# #Traoré et Traore et Kouassi Bonne activité et diversification# *</p>
+<p><strong>LE V DE CRAMER POUR TESTER LA FORCE DE LA RELATION</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(lsr)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lsr)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cramersV</span>(table_ag_group)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in stats::chisq.test(...): L’approximation du Chi-2 est peut-être
+incorrecte</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6289321</code></pre>
+</div>
+</div>
+<p><strong>INTERPRETATION DU TEST</strong></p>
+<p><em>Le test du chi-carré indique une relation peu significative entre agent et le groupe dans l’accord de prêt.Toutefois l’analyse des résidus montre que certains agents accordent significativement plus ou moin de prêt à certain groupes. Le mosaic plot confirme visuellemnt ces desequilibres. Le V de Cramer indique que la force de relation est forte (0.6) certains agents ont clairement des groupes qui leur sont associé que d’autre</em></p>
+<p><strong><em>INTERPRETATION FINAL</em></strong></p>
+<p><em>1.Relation agent-groupe</em></p>
+<p>#le test classique n’est pas significatif à 5%#</p>
+<p><em>2.Lecture pratique</em></p>
+<p>#Certains agent comme Du Caurnu et Traore ont des groupe trés concentrés# #D’autre ont un portefeuil plus diversifié#</p>
+<p><em>3.Recommandation pour la microfinace</em></p>
+<p>#Surveillez les agents avec forte spécialisation# #Diversifié les groupes pour réduire le rique de concentration#</p>
+<p><strong><em>TEST ANOVA (comparaison des montant par agent)</em></strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>anova_result <span class="ot">&lt;-</span> <span class="fu">aov</span>(Montant_pret<span class="sc">~</span>nom.y, <span class="at">data=</span>agent)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(anova_result)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df    Sum Sq   Mean Sq F value Pr(&gt;F)  
+nom.y        9 2.580e+10 2.867e+09   3.204 0.0109 *
+Residuals   24 2.147e+10 8.946e+08                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>agent</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       nom.y Montant_pret
+1      Konan     67800.00
+2      Konan     67800.00
+3  Du Caurnu     12000.00
+4  Du Caurnu      5000.00
+5  Du Caurnu     64500.00
+6  Du Caurnu      5000.00
+7  Du Caurnu      5000.00
+8  Du Caurnu      5000.00
+9    Kouassi     45000.00
+10   Kouassi     45000.00
+11    Diallo     48000.00
+12     Camus     50000.00
+13    Debian     55000.00
+14     Camus     72000.00
+15     Camus     72000.00
+16    Traoré     38900.00
+17     Bamba     32000.00
+18     Bamba     32000.00
+19     Camus    135000.00
+20  Ouattara     93000.00
+21 Du Caurnu     28500.00
+22     Bamba     82000.00
+23    Traore     41200.00
+24    Traore     41200.00
+25    Debian     89500.00
+26    Traore     52000.00
+27   Kouassi    118000.00
+28    Diallo    105000.00
+29    Traoré    125000.00
+30    Traoré    125000.00
+31  Ouattara     76500.00
+32    Traore     12000.67
+33    Traore     12000.67
+34     Konan     97000.00</code></pre>
+</div>
+</div>
+<p><strong>INTERPRETATION DE l’ANOVA</strong> #le montant de pret differe significativement selon agent au seul de 5% (p&lt; 0.05 * = statistiquement significatif ) #</p>
+<p><strong>DETERMINATION DES DIFFERENCE</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stats)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stats)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(<span class="fu">aov</span>(Montant_pret<span class="sc">~</span>nom.y, <span class="at">data=</span>agent), <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = Montant_pret ~ nom.y, data = agent)
+
+$nom.y
+                         diff         lwr         upr     p adj
+Camus-Bamba         33583.333  -45815.531 112982.1976 0.8909838
+Debian-Bamba        23583.333  -71316.461 118483.1274 0.9962823
+Diallo-Bamba        27833.333  -67066.461 122733.1274 0.9879477
+Du Caurnu-Bamba    -30809.524 -102547.025  40927.9775 0.8822414
+Konan-Bamba         28866.667  -56014.290 113747.6229 0.9683633
+Kouassi-Bamba       20666.667  -64214.290 105547.6229 0.9968036
+Ouattara-Bamba      36083.333  -58816.461 130983.1274 0.9385971
+Traore-Bamba       -16986.399  -92906.234  58933.4366 0.9983093
+Traoré-Bamba        47633.333  -37247.623 132514.2896 0.6379427
+Debian-Camus       -10000.000 -100029.850  80029.8496 0.9999947
+Diallo-Camus        -5750.000  -95779.850  84279.8496 1.0000000
+Du Caurnu-Camus    -64392.857 -129551.679    765.9642 0.0545883
+Konan-Camus         -4716.667  -84115.531  74682.1976 1.0000000
+Kouassi-Camus      -12916.667  -92315.531  66482.1976 0.9998668
+Ouattara-Camus       2500.000  -87529.850  92529.8496 1.0000000
+Traore-Camus       -50569.732 -120306.554  19167.0897 0.3069190
+Traoré-Camus        14050.000  -65348.864  93448.8642 0.9997348
+Diallo-Debian        4250.000  -99707.516 108207.5159 1.0000000
+Du Caurnu-Debian   -54392.857 -137744.302  28958.5872 0.4422026
+Konan-Debian         5283.333  -89616.461 100183.1274 1.0000000
+Kouassi-Debian      -2916.667  -97816.461  91983.1274 1.0000000
+Ouattara-Debian     12500.000  -91457.516 116457.5159 0.9999896
+Traore-Debian      -40569.732 -127546.830  46407.3660 0.8254153
+Traoré-Debian       24050.000  -70849.794 118949.7941 0.9957079
+Du Caurnu-Diallo   -58642.857 -141994.302  24708.5872 0.3442882
+Konan-Diallo         1033.333  -93866.461  95933.1274 1.0000000
+Kouassi-Diallo      -7166.667 -102066.461  87733.1274 0.9999998
+Ouattara-Diallo      8250.000  -95707.516 112207.5159 0.9999997
+Traore-Diallo      -44819.732 -131796.830  42157.3660 0.7342983
+Traoré-Diallo       19800.000  -75099.794 114699.7941 0.9990145
+Konan-Du Caurnu     59676.190  -12061.311 131413.6918 0.1625111
+Kouassi-Du Caurnu   51476.190  -20261.311 123213.6918 0.3197506
+Ouattara-Du Caurnu  66892.857  -16458.587 150244.3015 0.1955550
+Traore-Du Caurnu    13823.125  -47048.163  74694.4135 0.9981066
+Traoré-Du Caurnu    78442.857    6705.356 150180.3585 0.0243491
+Kouassi-Konan       -8200.000  -93080.956  76680.9563 0.9999984
+Ouattara-Konan       7216.667  -87683.127 102116.4608 0.9999998
+Traore-Konan       -45853.065 -121772.901  30066.7699 0.5448516
+Traoré-Konan        18766.667  -66114.290 103647.6229 0.9984565
+Ouattara-Kouassi    15416.667  -79483.127 110316.4608 0.9998683
+Traore-Kouassi     -37653.065 -113572.901  38266.7699 0.7722162
+Traoré-Kouassi      26966.667  -57914.290 111847.6229 0.9794755
+Traore-Ouattara    -53069.732 -140046.830  33907.3660 0.5314637
+Traoré-Ouattara     11550.000  -83349.794 106449.7941 0.9999884
+Traoré-Traore       64619.732  -11300.103 140539.5673 0.1433372</code></pre>
+</div>
+</div>
+<p><em>Bien que l’intervalle de confiance inclue une valeur proche de zéro, la p-value ajustée du test de Tukey indique une différence statistiquement significative, probablement due à un effet d’arrondi.</em></p>
+<p><strong><em>CLIENTS QUI ONT REMBOURSER</em></strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>remb</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         nom             Groupe  Rembouse Montant_pret
+1     Arnold               AIBS   5000.00      5000.00
+2     Arnold               AIBS   5000.00      5000.00
+3       Assi                AWS  12000.67     12000.67
+4      Dadin               &lt;NA&gt;  12000.00     12000.00
+5     Arnold               AIBS   5000.00      5000.00
+6     Arnold               AIBS  32000.50     45000.00
+7      Konan  Association iveco  67800.00     32000.00
+8      Koffi  Association iveco 105000.75     67800.00
+9       Soro  Association iveco  28500.00    125000.00
+10    Traore  Association iveco  93000.60     72000.00
+11       Yao  Association iveco  72000.00     28500.00
+12  Ouattara  Association iveco  55000.00     41200.00
+13    Arnold               AIBS  24000.00     45000.00
+14     Konan  Association iveco  38000.45     32000.00
+15     Koffi  Association iveco  52000.00     67800.00
+16     Koffi             Assink  76500.20    105000.00
+17      Assi                AWS  42000.00     12000.67
+18      Soro  Association iveco  65000.00    125000.00
+19    Traore  Association iveco  88000.80     72000.00
+20  Ouattara  Association iveco  97000.00     41200.00
+21      ikeh YUNDAY CORPORATION        NA     50000.00
+22     Dadin               &lt;NA&gt;        NA      5000.00
+23  Nguessan  Association iveco        NA     89500.00
+24    Diallo  Association iveco        NA     93000.00
+25      ikeh YUNDAY CORPORATION        NA     55000.00
+26 Coulibaly  Association iveco        NA    118000.00
+27   Kouassi               APKA        NA     38900.00
+28     Bamba  Association iveco        NA     82000.00
+29     Dadin               &lt;NA&gt;        NA     64500.00
+30      Assi                AWS        NA     97000.00
+31    Arnold               AIBS        NA     48000.00
+32     Konan  Association iveco        NA    135000.00
+33  Nguessan  Association iveco        NA     52000.00
+34      Soro  Association iveco        NA     76500.00</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>remb<span class="sc">%&gt;%</span><span class="fu">group_by</span>(nom)<span class="sc">%&gt;%</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_remb=</span> <span class="fu">sum</span>(Rembouse))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 2
+   nom       total_remb
+   &lt;chr&gt;          &lt;dbl&gt;
+ 1 Arnold           NA 
+ 2 Assi             NA 
+ 3 Bamba            NA 
+ 4 Coulibaly        NA 
+ 5 Dadin            NA 
+ 6 Diallo           NA 
+ 7 Koffi        233501.
+ 8 Konan            NA 
+ 9 Kouassi          NA 
+10 Nguessan         NA 
+11 Ouattara     152000 
+12 Soro             NA 
+13 Traore       181001.
+14 Yao           72000 
+15 ikeh             NA </code></pre>
+</div>
+</div>
+<p><strong><em>NOMBRE DES PRET PAR ARGENT</em></strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>agent_pret<span class="sc">%&gt;%</span><span class="fu">group_by</span>(nom.y)<span class="sc">%&gt;%</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_pret =</span> <span class="fu">n</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 2
+   nom.y     total_pret
+   &lt;chr&gt;          &lt;int&gt;
+ 1 Bamba              2
+ 2 Camus              3
+ 3 Debian             2
+ 4 Diallo             2
+ 5 Du Caurnu          5
+ 6 Konan              2
+ 7 Kouassi            2
+ 8 Ouattara           2
+ 9 Traore             3
+10 Traoré             2</code></pre>
+</div>
+</div>
+<p>*<strong>PROFIT NET en lien pret et remboursemrnt</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>pre_remb <span class="ot">&lt;-</span>  pre <span class="sc">%&gt;%</span> <span class="fu">left_join</span>(re, <span class="at">by=</span><span class="st">'id_pret'</span>)<span class="sc">%&gt;%</span><span class="fu">left_join</span>(cli, <span class="at">by =</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Montant_pret,id_pret, Rembouse,nom)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>pre_remb <span class="sc">%&gt;%</span><span class="fu">group_by</span>(nom)<span class="sc">%&gt;%</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">Montant_du_pret=</span> <span class="fu">sum</span>(Montant_pret),</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  total_rembousé<span class="ot">=</span> <span class="fu">sum</span>(Rembouse, <span class="at">na.rm =</span><span class="cn">TRUE</span>)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>             )<span class="sc">%&gt;%</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mutate</span>(<span class="at">profit_net =</span>total_rembousé <span class="sc">-</span>Montant_du_pret )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 4
+   nom       Montant_du_pret total_rembousé profit_net
+   &lt;chr&gt;               &lt;dbl&gt;          &lt;dbl&gt;      &lt;dbl&gt;
+ 1 Arnold            153000          71000.    -82000.
+ 2 Assi              121001.         54001.    -67001.
+ 3 Bamba              82000              0     -82000 
+ 4 Coulibaly         118000              0    -118000 
+ 5 Dadin              81500          12000     -69500 
+ 6 Diallo             93000              0     -93000 
+ 7 Koffi             240600         233501.     -7099.
+ 8 Konan             199000         105800.    -93200.
+ 9 Kouassi            38900              0     -38900 
+10 Nguessan          141500              0    -141500 
+11 Ouattara           82400         152000      69600 
+12 Soro              326500          93500    -233000 
+13 Traore            144000         181001.     37001.
+14 Yao                28500          72000      43500 
+15 ikeh              105000              0    -105000 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(ggplot2)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="co">#tableau de frequence</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">xtabs</span>(<span class="sc">~</span>nom.y <span class="sc">+</span> Groupe, <span class="at">data =</span> Client)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>rest <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(tab)<span class="sc">$</span>stdres</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test(tab): L’approximation du Chi-2 est peut-être incorrecte</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>rest_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(rest)</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(rest_df)<span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"agent"</span>,<span class="st">"groupe"</span>,<span class="st">"residu"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(rest_df, <span class="fu">aes</span>(<span class="at">x=</span>agent,<span class="at">y=</span>groupe, <span class="at">fill=</span>residu))<span class="sc">+</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color=</span><span class="st">"white"</span>)<span class="sc">+</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">low=</span><span class="st">"blue"</span>,</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mid=</span><span class="st">"white"</span>,</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"red"</span>,</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">midpoint=</span><span class="dv">0</span></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span><span class="fu">labs</span>(</span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Heatmap des residu du chi-carré"</span>,</span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"rouge = sur-représenté | bleu = sous-représenté"</span>,</span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"residu"</span></span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle=</span><span class="dv">45</span>,<span class="at">hjust=</span><span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>La heatmap des résidus du test du chi-carré met en évidence des associations marquées entre certains agents et groupes. Plusieurs groupes sont fortement sur-représentés chez des agents spécifiques, ce qui suggère une spécialisation ou une affectation non aléatoire des clients.</em></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>Client</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       nom.x     nom.y             Groupe Montant_pret
+1      Koffi     Konan  Association iveco     67800.00
+2      Koffi     Konan  Association iveco     67800.00
+3     Arnold Du Caurnu               AIBS      5000.00
+4     Arnold Du Caurnu               AIBS      5000.00
+5     Arnold Du Caurnu               AIBS      5000.00
+6     Arnold   Kouassi               AIBS     45000.00
+7     Arnold   Kouassi               AIBS     45000.00
+8     Arnold    Diallo               AIBS     48000.00
+9       ikeh     Camus YUNDAY CORPORATION     50000.00
+10      ikeh    Debian YUNDAY CORPORATION     55000.00
+11    Traore     Camus  Association iveco     72000.00
+12    Traore     Camus  Association iveco     72000.00
+13   Kouassi    Traoré               APKA     38900.00
+14     Konan     Bamba  Association iveco     32000.00
+15     Konan     Bamba  Association iveco     32000.00
+16     Konan     Camus  Association iveco    135000.00
+17    Diallo  Ouattara  Association iveco     93000.00
+18       Yao Du Caurnu  Association iveco     28500.00
+19     Bamba     Bamba  Association iveco     82000.00
+20  Ouattara    Traore  Association iveco     41200.00
+21  Ouattara    Traore  Association iveco     41200.00
+22  Nguessan    Debian  Association iveco     89500.00
+23  Nguessan    Traore  Association iveco     52000.00
+24 Coulibaly   Kouassi  Association iveco    118000.00
+25     Koffi    Diallo             Assink    105000.00
+26      Soro    Traoré  Association iveco    125000.00
+27      Soro    Traoré  Association iveco    125000.00
+28      Soro  Ouattara  Association iveco     76500.00
+29      Assi    Traore                AWS     12000.67
+30      Assi    Traore                AWS     12000.67
+31      Assi     Konan                AWS     97000.00</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>agent_cl <span class="ot">&lt;-</span> Client<span class="sc">%&gt;%</span><span class="fu">select</span>(nom.x,nom.y)</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>agent_cl<span class="sc">%&gt;%</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(nom.y)<span class="sc">%&gt;%</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>nom.y, <span class="at">y=</span>n))<span class="sc">+</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill=</span><span class="st">"steelblue"</span>)<span class="sc">+</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Repartition"</span>, <span class="at">x=</span><span class="st">"Agent"</span>, <span class="at">y=</span><span class="st">"Nombre de Client"</span>)<span class="sc">+</span></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Traore , Du Caurnu et Camus ont une forte demande de client suivit de loin par Bamba , Konan , Kouassi et Troré et puis une faible demande des autre agent</em></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>Client <span class="sc">%&gt;%</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(nom.y, Groupe)<span class="sc">%&gt;%</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>nom.y, <span class="at">y=</span>n, <span class="at">fill=</span> Groupe))<span class="sc">+</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()<span class="sc">+</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Repartition des groupes par argent"</span>, </span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x=</span> <span class="st">'Agent'</span>,</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y=</span><span class="st">"Nombre de client"</span>)<span class="sc">+</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x=</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>On remarque une forte dependance au groupe Association Iveco puis une diversification des autre agents cela s’explique par le fait que dans l’Association iveco il ya une majorité de remboursement des pret</em></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>remb<span class="sc">%&gt;%</span><span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"Association iveco"</span>,Groupe))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         nom            Groupe  Rembouse Montant_pret
+1      Konan Association iveco  67800.00        32000
+2      Koffi Association iveco 105000.75        67800
+3       Soro Association iveco  28500.00       125000
+4     Traore Association iveco  93000.60        72000
+5        Yao Association iveco  72000.00        28500
+6   Ouattara Association iveco  55000.00        41200
+7      Konan Association iveco  38000.45        32000
+8      Koffi Association iveco  52000.00        67800
+9       Soro Association iveco  65000.00       125000
+10    Traore Association iveco  88000.80        72000
+11  Ouattara Association iveco  97000.00        41200
+12  Nguessan Association iveco        NA        89500
+13    Diallo Association iveco        NA        93000
+14 Coulibaly Association iveco        NA       118000
+15     Bamba Association iveco        NA        82000
+16     Konan Association iveco        NA       135000
+17  Nguessan Association iveco        NA        52000
+18      Soro Association iveco        NA        76500</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Client, <span class="fu">aes</span>(<span class="at">x=</span>nom.y, <span class="at">y =</span> Montant_pret))<span class="sc">+</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill=</span><span class="st">"green"</span>)<span class="sc">+</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span> <span class="st">"Distribution"</span>,</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x=</span><span class="st">"Agent"</span>, <span class="at">y=</span><span class="st">"Montant"</span>)<span class="sc">+</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>DIVISION DES CATEGORIE</strong> #-Poinds lourds (Traoré,Ouattara, Camus, Diallo) donne des pret au dessus de 50000 #-Petit standar (Kouassi, Bamba, Traoré) donne des pret 15000~50000 #-micro credit (Du Caurnu)</p>
+<p><strong>EVOLUTION DU CREDIT DANS LE TEMPS</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>Courb <span class="ot">&lt;-</span> cli <span class="sc">%&gt;%</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pre, <span class="at">by=</span><span class="st">'id_client'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ag,<span class="at">by=</span><span class="st">'id_agent'</span>)<span class="sc">%&gt;%</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(re, <span class="at">by=</span><span class="st">'id_pret'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>Courb<span class="sc">%&gt;%</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Date_pret)<span class="sc">%&gt;%</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total =</span> <span class="fu">sum</span>(Montant_pret))<span class="sc">%&gt;%</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>Date_pret, <span class="at">y =</span> total))<span class="sc">+</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"darkgreen"</span>)<span class="sc">+</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Evolution des montant total de credit"</span>,</span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y=</span><span class="st">"Montant total"</span></span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="revision_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>#Au cour du temp le montant du credit augmente significativement sur deux jour</p>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
